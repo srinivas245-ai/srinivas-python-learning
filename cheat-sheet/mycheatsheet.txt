@@ -1,0 +1,30 @@
+'flask' is the main class which creates web application
+'request' is used to read the data which frontend sends to backend(request will be used in backends)
+'jsonify' converts pythong dictornary to JSON format to send to frontend
+we need to import CORS from flask_core package, which will allow the frontend to communicate with backend, without CORS browser blocks the communication
+from dotenv import load_dotenv used to read the .env file and load the API key which we created when creating a account in openAI website
+'import os' is used to access environment variables like our API key
+'from openai import OpenAI' it used to make API calls
+load_dotenv() reads env file and load openAI_API_KEY into memory(program memory which can availble until program runs)
+app = Flask(__name__)
+it creates a flask web application. name is a builtin python variable that holds the name of the current file, then flask uses this variable to understand which file is the starting point of your application.
+CORS(app) enable cors for entire application
+client = OpenAI(api_key=os.getenv('OPENAI_API_KEY')) -- this is just connection but it is important.
+this line establish a connection to openAI using api key from env file. after this line thie client variable is ready to use connection to open ai means calling openai api.
+messages = [
+    {'role':'system','content':'you are helpful person.'}
+]
+creates converstation history list with system prompt, after we can append user and AI replies to this list. with system prompt the bot will get behavior and personality, with out system prompt the bot will give answers for movies, songs and anything. but with this system prompt we are setting it to behave like what we want.
+@app.route('/chat',methods=['post'])
+this creates a api endpoint, when frontend sends a post request to chat this function runs
+def chat(): - this is function that runs when /chat endpoint is called.
+reponse = client.chat.completions.create(
+    model = 'gpt-4o-mini',
+    messages = messages
+)
+this will call the Open AI api and sends this model and messages to open ai then open ai will give replies accordingly.
+return jsonify({'reply':reply}) - it converts the {'reply':reply} python dictionary in to proper json format.
+
+if __name__='__main__'
+app.run(debug=True)
+this starts the flask server. debug=True means in angular if save any file the compilation will automatically triggers our new changes right same concepts here.
